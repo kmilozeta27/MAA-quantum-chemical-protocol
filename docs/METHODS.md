@@ -69,12 +69,22 @@ every parallel job to the same four cores.
 ## 4. DFT optimisation, frequencies and single points (ORCA 6.1.1)
 
 ```text
-! wB97X-D3 def2-SVP   CPCM(water) RIJCOSX TightSCF TightOpt           (optimisation)
-! wB97X-D3 def2-SVP   CPCM(water) RIJCOSX TightSCF NumFreq            (frequencies)
+! wB97X-D3 def2-SVP   CPCM(water) RIJCOSX TightSCF TightOpt           (optimisation; %method Grid 4 end)
+! wB97X-D3 def2-SVP   CPCM(water) RIJCOSX TightSCF DEFGRID2 Freq      (frequencies, analytic Hessian)
 ! wB97X-D3 def2-TZVPD def2/J CPCM(water) RIJCOSX TightSCF defgrid3    (aqueous SP)
 ! wB97X-D3 def2-TZVPD def2/J RIJCOSX TightSCF defgrid3                (gas-phase SP)
 ! wB97X-D3 def2-TZVPD def2/J SMD(water) RIJCOSX TightSCF defgrid3     (SMD SP)
 ```
+
+**Integration grids and Hessian.** Geometries are optimised on ORCA's Grid 4. Frequencies are
+obtained from the analytic Hessian on DEFGRID2 at those geometries, without re-optimisation
+(`03_freq_anal/`), and single points use DEFGRID3. The electronic energy of the frequency job
+is not used. In a benchmark on three conformers, the DEFGRID2 thermal correction agreed with
+DEFGRID3 within 0.05 kcal/mol, and re-optimising on DEFGRID2 changed ΔΔG_corr by at most
+0.1 kcal/mol. The numerical Hessian used earlier (`NumFreq`, Grid 4, `03_numfreq/`) deviated
+from the analytic values by 0.3–0.6 kcal/mol per conformer and by 0.65–0.8 kcal/mol in
+ΔΔG_corr, at about ten times the cost. Outputs of the two Hessians are not combined in one
+free-energy comparison.
 
 Thermal corrections come from one GoodVibes run per frequency output. The harmonic (G) and
 quasi-harmonic (qh-G, Grimme interpolation, 100 cm⁻¹ cutoff) values are read from the same

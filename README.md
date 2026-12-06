@@ -81,7 +81,7 @@ flowchart TD
     P --> B["CREST<br/>conformer search<br/>GFN2 xTB with ALPB water"]
     B --> C["CENSO<br/>screening, r2SCAN-3c opt,<br/>wB97X-D3 refinement"]
     C --> D["DFT optimisation<br/>wB97X D3 with def2 SVP<br/>CPCM water"]
-    D --> E["Numerical frequencies<br/>no imaginary modes<br/>thermal corrections"]
+    D --> E["Analytic frequencies<br/>no imaginary modes<br/>thermal corrections"]
     E --> F["Single points<br/>def2 TZVPD, CPCM water"]
     F --> G["TD DFT<br/>15 excited states<br/>NTOs, FMO and ESP"]
     F --> H["Tautomer check<br/>same-charge free energies"]
@@ -95,7 +95,7 @@ flowchart TD
 | 1. Conformational sampling | iMTD-GC, GFN2-xTB, ALPB(water) | CREST 3.0.2 / xTB 6.7.1 |
 | 2. Ensemble refinement | Pre-screening B97-D3 + ALPB; screening and optimization r²SCAN-3c/CPCM; refinement ωB97X-D3/def2-TZVP/SMD; Boltzmann selection (5 %, min. 3 conformers) from r²SCAN-3c geometries | CENSO 3.0.9 |
 | 3. Geometry optimisation | ωB97X-D3/def2-SVP, CPCM(water), RIJCOSX, TightOpt | ORCA 6.1.1 |
-| 4. Frequency verification | Numerical frequencies; harmonic and quasi-harmonic (Grimme, 100 cm⁻¹) free energies | ORCA, GoodVibes |
+| 4. Frequency verification | Analytic Hessian (DEFGRID2) at the Grid 4 geometries; harmonic and quasi-harmonic (Grimme, 100 cm⁻¹) free energies | ORCA, GoodVibes |
 | 5. Single-point energies | ωB97X-D3/def2-TZVPD, CPCM(water); SMD(water) and gas-phase single points for the pKa cycle | ORCA |
 | 6. Excited states | Full linear-response TD-DFT (no TDA), 15 roots, natural transition orbitals, CD | ORCA, orca_plot |
 | 7. Surface analysis | Electrostatic potential on the 0.001 a.u. isodensity surface | Multiwfn |
@@ -219,7 +219,7 @@ Every molecule folder follows the same layout:
     ├── 01_crest/                 # conformer ensemble
     ├── 01b_censo_prescreen/      # CENSO screening summary
     ├── 02_opt/conf_N/            # DFT optimisation
-    ├── 03_numfreq/conf_N/        # frequencies (.hess)
+    ├── 03_freq_anal/conf_N/      # frequencies, analytic Hessian (03_numfreq/ in earlier runs)
     ├── 04_sp/  04b_sp_gas/  04c_sp_smd/   # single points (CPCM, gas, SMD)
     ├── 05_tddft/conf_N/          # excited states
     └── pipeline.log              # full log of the run
@@ -233,7 +233,7 @@ Any other ending is not guessed: without `--charge` the run stops with an error 
 
 Representative output files:
 [an optimisation](AP/runs/APR/02_opt/conf_1/opt.out) and
-[a numerical-frequency output](AP/runs/APR/03_numfreq/conf_1/freq.out).
+[a frequency output from the earlier numerical Hessian](AP/runs/APR/03_numfreq/conf_1/freq.out).
 
 ### Data policy
 

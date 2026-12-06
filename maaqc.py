@@ -1321,11 +1321,10 @@ end
 *
 """
 
+# Hessiano analítico DEFGRID2: benchmark 2026-12-04 (NumFreq Grid 4 se desviaba 0.3-0.8 kcal/mol en ΔΔGcorr, ~10× más lento).
+# shortcut: el analítico no es reanudable; TEMPLATE_NUMFREQ_RESTART solo se usa si hay freq_D*.res.Gradients (NumFreq viejo).
 TEMPLATE_NUMFREQ = """\
-! wB97X-D3 def2-SVP CPCM(water) RIJCOSX TightSCF NumFreq
-%method
-  Grid 4
-end
+! wB97X-D3 def2-SVP CPCM(water) RIJCOSX TightSCF DEFGRID2 Freq
 %scf
   MaxIter 300
 end
@@ -3845,7 +3844,7 @@ def _numfreq_worker(task: dict) -> dict:
 def stage_numfreq(opt_dirs: list[Path], mol_dir: Path,
                   charge: int, log: logging.Logger) -> list[Path]:
     """
-    Etapa 03_numfreq: frecuencias numéricas.
+    Etapa SUBDIR_FREQ (03_freq_anal): frecuencias con Hessiano analítico DEFGRID2.
     Usa NPROCS_NUMFREQ cores y MAXCORE_NUMFREQ MB/core por job, en lotes de
     NUMFREQ_BATCH_SIZE jobs (lo que permitan cores y RAM; en el T14 es 1).
     Configurable vía --nprocs-numfreq / --maxcore-numfreq o --cores.
@@ -3861,7 +3860,7 @@ def stage_numfreq(opt_dirs: list[Path], mol_dir: Path,
         {
             "conf_id":  d.name,
             "opt_dir":  d,
-            "freq_dir": mol_dir / "03_numfreq" / d.name,
+            "freq_dir": mol_dir / SUBDIR_FREQ / d.name,
             "charge":   charge,
             "template": template,
             "nprocs":   NPROCS_NUMFREQ,
@@ -5509,7 +5508,7 @@ def print_status():
             if not mol_dir.is_dir():
                 continue
             print(f"\n  📁 {group_dir.name}/{mol_dir.name}")
-            for step_num in ["01_crest", "02_opt", "03_numfreq", "04_sp", "04b_sp_gas", "04c_sp_smd", "05_tddft", "06_sp_nroot", "07_adc2"]:
+            for step_num in ["01_crest", "02_opt", SUBDIR_FREQ, "04_sp", "04b_sp_gas", "04c_sp_smd", "05_tddft", "06_sp_nroot", "07_adc2"]:
                 step_dir = mol_dir / step_num
                 if not step_dir.exists():
                     print(f"     {step_num:12s}  —  no iniciado")
@@ -6093,7 +6092,7 @@ def _run_downstream_from_crest(args, conformers_xyz, mol_dir, charge,
             log.error("Ningún cálculo de frecuencias completado. Abortando.")
             sys.exit(1)
     else:
-        freq_dirs = _previous_ok_dirs(mol_dir / "03_numfreq", log, "NUMFREQ",
+        freq_dirs = _previous_ok_dirs(mol_dir / SUBDIR_FREQ, log, "NUMFREQ",
                                       ok=lambda d: check_success(d / "freq.out"))
 
     # ── Etapa 4: SP (fase gas) — OBLIGATORIA ─────────────────────
@@ -7609,7 +7608,7 @@ def collect_results(mol_name: str) -> tuple[pd.DataFrame, pd.DataFrame]:
         e_opt    = extract_sp_energy(opt_out)
 
         # Frecuencias imaginarias
-        freq_out   = _stage_file("03_numfreq", conf_id, "freq.out")
+        freq_out   = _stage_file(SUBDIR_FREQ, conf_id, "freq.out")
         imag_freqs = parse_imaginary_freqs(freq_out)
 
         conf_rows.append({
@@ -7641,7 +7640,7 @@ def collect_results(mol_name: str) -> tuple[pd.DataFrame, pd.DataFrame]:
     _thermochem_cache: list[Optional[dict]] = []
     for _, row in df_conf.iterrows():
         conf_id  = row["conformer"]
-        freq_out = _stage_file("03_numfreq", conf_id, "freq.out")
+        freq_out = _stage_file(SUBDIR_FREQ, conf_id, "freq.out")
         tc = rc_thermochem_multiT(freq_out)
         _thermochem_cache.append(tc if tc.get("ok") else None)
     df_conf["_thermochem"] = _thermochem_cache
@@ -8072,12 +8071,12 @@ def plot_comparison(dfs_conf: dict, dfs_tddft: dict,
 
 def run_goodvibes_on_mol(mol_name: str) -> dict[str, dict]:
     """
-    run_goodvibes() a T_STD sobre cada 03_numfreq/conf_*/freq.out de mol_name.
+    run_goodvibes() a T_STD sobre cada SUBDIR_FREQ/conf_*/freq.out de mol_name.
 
     Retorna { "conf_001": {"G_GV", "G_corr_GV", "S_GV", "ZPE_GV", "E_elec_GV"
     (Eh, Eh/K), "ok", "warning"}, ... } con los valores cuasi-armónicos.
     """
-    freq_dir = RC_WORK_ROOT / mol_name / "03_numfreq"
+    freq_dir = RC_WORK_ROOT / mol_name / SUBDIR_FREQ
     results: dict[str, dict] = {}
     for conf_dir in sorted(freq_dir.glob("conf_*")):
         gv = run_goodvibes(conf_dir / "freq.out", T=T_STD,
@@ -8148,7 +8147,7 @@ def compute_gv_appendix(
         _thermochem_cache: list[Optional[dict]] = []
         for _, row in df_work.iterrows():
             conf_id  = row["conformer"]
-            freq_out = mol_dir / "03_numfreq" / conf_id / "freq.out"
+            freq_out = mol_dir / SUBDIR_FREQ / conf_id / "freq.out"
             tc = rc_parse_thermochem(freq_out, T=T_STD)
             _thermochem_cache.append(tc if tc.get("ok") else None)
         df_work["_thermochem"] = _thermochem_cache
@@ -9615,7 +9614,7 @@ G_HPLUS_AQ = G_HPLUS_AQ_DIRECT
 
 # Subdirectorios dentro de cada mol en runs/
 SUBDIR_SP      = "04_sp"
-SUBDIR_FREQ    = "03_numfreq"
+SUBDIR_FREQ    = "03_freq_anal"  # Hessiano analítico DEFGRID2 desde 2026-12-04; 03_numfreq = NumFreq Grid 4 anterior
 SUBDIR_SP_GAS  = "04b_sp_gas"  # SPs sin CPCM para el ciclo de pKa
 SUBDIR_SP_SMD  = "04c_sp_smd"  # SPs con SMD(water) en vez de CPCM(water) [--spsmd]
 

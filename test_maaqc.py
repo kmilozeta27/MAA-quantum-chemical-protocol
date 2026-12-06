@@ -1062,7 +1062,7 @@ def test_censo_standalone_without_result_is_failure(tmp_path, monkeypatch):
 
 def test_run_goodvibes_on_mol_maps_quasi_harmonic(tmp_path, monkeypatch):
     for c in ("conf_1", "conf_2"):
-        (tmp_path / "X" / "03_numfreq" / c).mkdir(parents=True)
+        (tmp_path / "X" / m.SUBDIR_FREQ / c).mkdir(parents=True)
     monkeypatch.setattr(m, "RC_WORK_ROOT", tmp_path)
     monkeypatch.setattr(m, "run_goodvibes", lambda f, **k: {
         "G_total_qh": -1.5, "G_total_harmonic": -9.0, "G_corr_qh": 0.5,
