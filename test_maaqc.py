@@ -1269,3 +1269,24 @@ def test_resolve_charge_sin_inferir_sale(nombre, carga):
 def test_resolve_charge_casos_validos():
     assert m.resolve_charge("Cp", -2) == -2
     assert m.resolve_charge("SB", None) == -1
+
+
+def test_parse_multiwfn_esp_log_2026():
+    # Bloque real de Multiwfn 2026.6.2 (MGLYVAL B conf_6): min/max sin paréntesis,
+    # varianza con "(kcal/mol)^2" y MPI primero en eV.
+    log = """ Minimal value:   -135.05968 kcal/mol   Maximal value:     10.05853 kcal/mol
+ Overall surface area:        1246.58824 Bohr^2  ( 349.08026 Angstrom^2)
+ Overall average value:   -0.09246445 a.u. (    -58.02236 kcal/mol)
+ Overall variance (sigma^2_tot):  0.00269041 a.u.^2 (  1059.40062 (kcal/mol)^2)
+ Balance of charges (nu):   0.00797459
+ Internal charge separation (Pi):   0.04421305 a.u. (     27.74413 kcal/mol)
+ Molecular polarity index (MPI):   2.51902175 eV (     58.09008 kcal/mol)
+ Citation of molecular polarity index (MPI): Carbon, 171, 514 (2021)
+"""
+    r = m._parse_multiwfn_esp_log(log)
+    assert r["ok"]
+    assert (r["ESP_min_kcal"], r["ESP_max_kcal"]) == (-135.05968, 10.05853)
+    assert r["variance_kcal2"] == 1059.40062
+    assert r["nu"] == 0.00797459
+    assert r["pi_kcal2"] == 27.74413
+    assert r["MPI_kcal"] == 58.09008

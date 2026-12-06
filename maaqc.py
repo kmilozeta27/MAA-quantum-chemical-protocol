@@ -8526,22 +8526,26 @@ def _parse_multiwfn_esp_log(log_text: str) -> dict:
 
     # Multiwfn suele reportar en u.a. y, entre paréntesis, en kcal/mol —
     # priorizamos kcal/mol por consistencia con el resto del script.
+    # Multiwfn 2026 imprime "Minimal value:  -135.06 kcal/mol   Maximal value: ..." sin
+    # paréntesis, y "Global surface minimum" solo en a.u. -- paréntesis opcional.
     result["ESP_min_kcal"] = (
-        _grab(r"Minimal value[^\n]*?\(\s*([-\d.]+)\s*kcal/mol\s*\)")
+        _grab(r"Minimal value[^\n]*?\(?\s*([-\d.]+)\s*kcal/mol")
         or _grab(r"Global surface minimum[^\n]*?\(\s*([-\d.]+)\s*kcal/mol\s*\)")
     )
     result["ESP_max_kcal"] = (
-        _grab(r"Maximal value[^\n]*?\(\s*([-\d.]+)\s*kcal/mol\s*\)")
+        _grab(r"Maximal value[^\n]*?\(?\s*([-\d.]+)\s*kcal/mol")
         or _grab(r"Global surface maximum[^\n]*?\(\s*([-\d.]+)\s*kcal/mol\s*\)")
     )
     result["area_total_ang2"] = _grab(r"Overall surface area[^\n]*?\(\s*([\d.]+)\s*Angstrom")
     result["area_pos_ang2"]   = _grab(r"Positive surface area[^\n]*?\(\s*([\d.]+)\s*Angstrom")
     result["area_neg_ang2"]   = _grab(r"Negative surface area[^\n]*?\(\s*([\d.]+)\s*Angstrom")
     result["avg_kcal"]        = _grab(r"Overall average value[^\n]*?\(\s*([-\d.]+)\s*kcal/mol\s*\)")
-    result["variance_kcal2"]  = _grab(r"Overall variance[^\n]*?\(\s*([-\d.]+)\s*kcal")
-    result["nu"]              = _grab(r"[Nn]u[^\n]*?[:=]\s*([-\d.]+)")
-    result["MPI_kcal"]        = _grab(r"MPI[^\n]*?[:=]\s*([-\d.]+)")
-    result["pi_kcal2"]        = _grab(r"[Ii]nternal charge separation[^\n]*?[:=]\s*([-\d.]+)")
+    result["variance_kcal2"]  = _grab(r"Overall variance[^\n]*?\(\s*([-\d.]+)\s*\(?kcal")
+    result["nu"]              = _grab(r"Balance of charges \(nu\):\s*([-\d.]+)")
+    # MPI se imprime primero en eV y luego "( x kcal/mol)"
+    result["MPI_kcal"]        = _grab(r"\(MPI\):[^\n]*?\(\s*([-\d.]+)\s*kcal/mol")
+    # Pi está en kcal/mol (el nombre de la clave se mantiene por compatibilidad de CSV)
+    result["pi_kcal2"]        = _grab(r"[Ii]nternal charge separation[^\n]*?\(\s*([-\d.]+)\s*kcal/mol")
 
     # Éxito mínimo: al menos el par min/max de superficie (el dato original
     # que se quería obtener sin que el proceso se quedara pegado).
