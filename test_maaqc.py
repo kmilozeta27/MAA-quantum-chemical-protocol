@@ -669,6 +669,30 @@ def test_parse_multiwfn_esp_log():
     assert not bad["ok"] and bad["warning"]
 
 
+def test_parse_multiwfn_esp_log_all_negative():
+    # 4DG_B conf_1 (Multiwfn 2026.6): superficie toda negativa; el parser viejo
+    # tomaba el MPI en eV y nu/Pi de líneas equivocadas.
+    log = (
+        " Minimal value:   -136.43701 kcal/mol   Maximal value:    -27.35139 kcal/mol\n"
+        " Overall average value:   -0.12976774 a.u. (    -81.43056 kcal/mol)\n"
+        " Positive average value:          NaN a.u. (          NaN kcal/mol)\n"
+        " Overall variance (sigma^2_tot):  0.00189028 a.u.^2 (   744.33426 (kcal/mol)^2)\n"
+        " Positive variance:        0.00000000 a.u.^2 (      0.00000 (kcal/mol)^2)\n"
+        " Balance of charges (nu):   0.00000000\n"
+        " Product of sigma^2_tot and nu:   0.00000000 a.u.^2 (    0.00000 (kcal/mol)^2)\n"
+        " Internal charge separation (Pi):   0.03666460 a.u. (     23.00740 kcal/mol)\n"
+        " Molecular polarity index (MPI):   3.53115983 eV (     81.43056 kcal/mol)\n"
+        " Nonpolar surface area (|ESP| <= 10 kcal/mol):      0.00 Angstrom^2  (  0.00 %)\n"
+    )
+    r = m._parse_multiwfn_esp_log(log)
+    assert r["ESP_min_kcal"] == pytest.approx(-136.43701)
+    assert r["ESP_max_kcal"] == pytest.approx(-27.35139)
+    assert r["MPI_kcal"] == pytest.approx(81.43056)
+    assert r["nu"] == 0.0
+    assert r["pi_kcal2"] == pytest.approx(23.00740)
+    assert r["variance_kcal2"] == pytest.approx(744.33426)
+
+
 REAL_STEOM = ROOT / "MGLYVAL/runs/B/07_adc2/conf_6/CCSD_CPCM.out"
 REAL_MATZVP = ROOT / "MGLYVAL/runs/B/07_adc2/conf_6/CCSD_maTZVP.out"
 

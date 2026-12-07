@@ -6724,7 +6724,9 @@ MULTIWFN_TIMEOUT  = 21600   # s — 6 h por confórmero (ESP puede demorar basta
 # del proceso padre, que puede estar limitado a 2. Ajustar según núcleos
 # disponibles en la máquina (ver también la configuración del entorno: MKL/OpenBLAS a 1
 # para evitar sobre-suscripción cuando Multiwfn ya reparte con OMP).
-MULTIWFN_NTHREADS = 8
+# OJO: OMP_NUM_THREADS no basta, settings.ini (nthreads) manda; se pasa "-nt".
+MULTIWFN_NTHREADS = 2
+MULTIWFN_PARALLEL = 4       # confórmeros Multiwfn simultáneos por molécula
 
 
 # ─────────────────────────────────────────────
@@ -8582,6 +8584,15 @@ def run_multiwfn_esp_on_conf(conf_dir: Path) -> dict:
         return null_entry
 
     esp_dir = conf_dir / ESP_SUBDIR
+    # Reusar un log previo válido (más nuevo que el .gbw) en vez de recalcular.
+    old_log = esp_dir / "multiwfn_esp.log"
+    if old_log.exists() and old_log.stat().st_mtime > gbw_path.stat().st_mtime:
+        parsed = _parse_multiwfn_esp_log(old_log.read_text(errors="replace"))
+        if parsed["ok"]:
+            parsed["log_path"] = old_log
+            parsed["extrema_path"] = _find_extrema_export(esp_dir)
+            return parsed
+
     molden_path, warn = _generate_molden_input(gbw_path, esp_dir)
     if molden_path is None:
         null_entry["warning"] = warn
@@ -8600,7 +8611,7 @@ def run_multiwfn_esp_on_conf(conf_dir: Path) -> dict:
 
     try:
         proc = subprocess.run(
-            [MULTIWFN_BIN, str(molden_path)],
+            [MULTIWFN_BIN, str(molden_path), "-nt", str(MULTIWFN_NTHREADS)],
             input=batch,
             capture_output=True, text=True,
             timeout=MULTIWFN_TIMEOUT,
@@ -8665,15 +8676,14 @@ def run_multiwfn_esp_on_mol(mol_name: str) -> dict[str, dict]:
 
     print(f"  [Multiwfn/ESP] {len(conf_dirs)} confórmero(s) en {tddft_dir}")
 
-    results: dict[str, dict] = {}
-    for conf_dir in conf_dirs:
-        conf_id = conf_dir.name
-        print(f"    · {conf_id} ... ", end="", flush=True)
-        res = run_multiwfn_esp_on_conf(conf_dir)
-        results[conf_id] = res
-        print("OK" if res["ok"] else f"OMITIDO ({res['warning'][:80]})")
+    with ThreadPoolExecutor(max_workers=MULTIWFN_PARALLEL) as pool:
+        futs = {c.name: pool.submit(run_multiwfn_esp_on_conf, c) for c in conf_dirs}
+        for conf_id, fut in futs.items():
+            res = fut.result()
+            print(f"    · {conf_id} ... " + ("OK" if res["ok"] else f"OMITIDO ({res['warning'][:80]})"),
+                  flush=True)
 
-    return results
+    return {conf_id: fut.result() for conf_id, fut in futs.items()}
 
 
 def compute_esp_summary_df(df_conf: "pd.DataFrame",
