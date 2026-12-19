@@ -1,0 +1,13 @@
+# Without this file, a Windows checkout with core.autocrlf=true
+# (Git for Windows' default) rewrites maaqc.py and the fixtures to CRLF,
+# changing maaqc_sha1 for the same commit. `text=auto` lets Git normalize
+# line endings as usual, but the working tree always gets LF, not the
+# platform's native ending.
+* text=auto eol=lf
+
+# Golden/fixture inputs read by spec_sha1 and the golden tests: explicit,
+# not left to Git's text-vs-binary heuristic.
+*.out text eol=lf
+*.xyz text eol=lf
+*.json text eol=lf
+

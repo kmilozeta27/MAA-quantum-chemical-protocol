@@ -1,0 +1,26 @@
+# Exact versions of the tested environment (Python 3.12, Linux): the one the
+# reference results were computed in, plus openpyxl/et-xmlfile (--export xlsx).
+# pip install -r requirements-lock.txt && pip install --no-deps -e .
+ase==3.28.0
+contourpy==1.3.3
+cycler==0.12.1
+et-xmlfile==2.0.0
+fonttools==4.63.0
+goodvibes==4.3.0
+kiwisolver==1.5.0
+markdown-it-py==4.2.0
+matplotlib==3.10.9
+mdurl==0.1.2
+numpy==2.4.6
+openpyxl==3.1.5
+packaging==26.2
+pandas==3.0.3
+pillow==12.2.0
+psutil==7.2.2
+pygments==2.20.0
+pymsym==0.3.5
+pyparsing==3.3.2
+python-dateutil==2.9.0.post0
+rich==15.0.0
+scipy==1.17.1
+tzdata==2026.2

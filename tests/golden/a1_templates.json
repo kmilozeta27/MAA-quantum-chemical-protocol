@@ -1,0 +1,30 @@
+{
+  "_env": {
+    "goodvibes": "4.3.0",
+    "numpy": "2.4.6",
+    "pandas": "3.0.3",
+    "python": "3.12.13"
+  },
+  "names": [
+    "TEMPLATE_ADC2",
+    "TEMPLATE_NUMFREQ",
+    "TEMPLATE_NUMFREQ_RESTART",
+    "TEMPLATE_OPT",
+    "TEMPLATE_SP",
+    "TEMPLATE_SP_GAS",
+    "TEMPLATE_SP_NROOT",
+    "TEMPLATE_SP_SMD",
+    "TEMPLATE_TDDFT"
+  ],
+  "sha1": {
+    "TEMPLATE_ADC2": "7077acd4779bd7341b8259a99158d81f2db6cc6c",
+    "TEMPLATE_NUMFREQ": "0581cb501763d2fe39695e1beb40c37057817da0",
+    "TEMPLATE_NUMFREQ_RESTART": "8fe58f62f5fd0e01fa29d6435240eafa5ee8c5ea",
+    "TEMPLATE_OPT": "c6c4a08f753f9b88844ca79b3ebbc5633aa68d51",
+    "TEMPLATE_SP": "1bcc284ccda477cb4292b265726bd373e73470c2",
+    "TEMPLATE_SP_GAS": "61a41174eddd98be791fb8dbdc382da6948f2c13",
+    "TEMPLATE_SP_NROOT": "5fa9109756fd9c4629e9002bfffde5e8b806b9d1",
+    "TEMPLATE_SP_SMD": "2d828ae05f96b4271153e580bf12b1fa9eae9808",
+    "TEMPLATE_TDDFT": "7e180e9e6dec388104e7a7d8a538fbe84b5594c4"
+  }
+}

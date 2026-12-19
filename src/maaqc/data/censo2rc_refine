@@ -1,0 +1,74 @@
+# CENSO 3.0.9 configuration for maaqc.py --censo-refine (ORCA 6.1.1, no TURBOMOLE).
+# P: B97-D3/def2-SV(P) + ALPB · S: r2SCAN-3c CPCM · O: r2SCAN-3c CPCM (ANCOPT) · R: wB97X-D3/def2-TZVP SMD.
+# By hand: censo -i ens.xyz -c <q> -u 0 -P -S -O -R --maxcores 12 --omp-min 4 --inprc censo2rc_refine
+# Validated with censo.config.setup.configure(). Does NOT replace ~/.censo2rc.
+# [paths] orca/xtb are left empty on purpose: maaqc.py fills
+# them in on the fly (orca <- ORCA_BIN/PIPELINE_ORCA_BIN, xtb <- MAAQC_XTB_BIN
+# or `which xtb`) before passing this rc to CENSO, instead of versioning
+# personal paths in the repo.
+
+[general]
+temperature = 298.15
+evaluate_rrho = True
+# ALPB = same model as CREST; also the Gsolv used by prescreening (prescreening has no "sm")
+sm_rrho = alpb
+imagthr = -100.0
+sthr = 50.0
+solvent = water
+gas_phase = False
+copy_mo = True
+balance = True
+# NOTE: the CENSO CLI overrides this with --ignore-failed (store_true); maaqc --censo-refine always passes it
+ignore_failed = True
+
+[prescreening]
+# Gas-phase DFT + Gsolv(ALPB, GFN2). DEFGRID1 grid + LooseSCF (fixed in CENSO).
+prog = orca
+func = b97-d3
+basis = def2-SV(P)
+gfnv = gfn2
+# do not lower: in DG some conformers at 3.5-3.9 kcal/mol here ended up < 2.5 in screening
+threshold = 4.0
+
+[screening]
+prog = orca
+func = r2scan-3c
+basis = def2-mTZVPP
+sm = cpcm
+gfnv = gfn2
+# + fuzzy threshold (up to +1 kcal/mol depending on the GmRRHO spread)
+threshold = 3.5
+# with ORCA, False runs gas SP + solvent SP and gives the same Gtot (E_gas + (E_solv - E_gas)); True costs half
+gsolv_included = True
+
+[optimization]
+# ANCOPT (xtb) as driver with r2SCAN-3c/CPCM gradients; drops conformers between macrocycles
+prog = orca
+func = r2scan-3c
+basis = def2-mTZVPP
+sm = cpcm
+gfnv = gfn2
+optcycles = 8
+maxcyc = 200
+optlevel = normal
+threshold = 3.0
+gradthr = 0.01
+hlow = 0.01
+macrocycles = True
+constrain = False
+xtb_opt = True
+
+[refinement]
+# same functional and solvent as the maaqc final SP (wB97X-D3/def2-TZVPD SMD), slightly smaller basis
+prog = orca
+func = wb97x-d3
+basis = def2-TZVP
+sm = smd
+gfnv = gfn2
+# cumulative Boltzmann population that is kept
+threshold = 0.95
+gsolv_included = True
+
+[paths]
+orca =
+xtb =

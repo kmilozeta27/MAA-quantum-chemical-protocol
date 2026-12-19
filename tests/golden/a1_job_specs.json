@@ -1,0 +1,17 @@
+{
+  "_env": {
+    "goodvibes": "4.3.0",
+    "numpy": "2.4.6",
+    "pandas": "3.0.3",
+    "python": "3.12.13"
+  },
+  "numfreq": "670015e51303b388d3a0434aaebc0155df2ab7ae",
+  "numfreq_restart": "670015e51303b388d3a0434aaebc0155df2ab7ae",
+  "numfreq_restart_disk_inp_sha1": "7187fb7004217befa44e176a6c038eae29eef4cd",
+  "opt": "288ce545ead07926b45a9f8725dc0d5918177586",
+  "sp": "4327e3a9d0252fae7067fbaaf2a2901f34f5c4ba",
+  "sp_gas": "23380f59cbe611c1a7fa0b38a96a475352f40a77",
+  "sp_nroot": "062a8c4a2142008a932865504698d8235c487c3f",
+  "sp_smd": "16a6420fa6108b6145de769c17da1d26f7ad75d2",
+  "tddft": "f994db872ea9ae1955ad88e8de6da23f0beeb644"
+}

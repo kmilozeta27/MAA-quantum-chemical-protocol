@@ -1,0 +1,1612 @@
+{
+  "_env": {
+    "goodvibes": "4.3.0",
+    "numpy": "2.4.6",
+    "pandas": "3.0.3",
+    "python": "3.12.13"
+  },
+  "calibrate": {
+    "actions": [
+      {
+        "choices": null,
+        "default": ".",
+        "dest": "base",
+        "nargs": null,
+        "option_strings": [
+          "--base"
+        ],
+        "required": false,
+        "type": "str"
+      },
+      {
+        "choices": [
+          "ASPARTIC",
+          "GLUTAMIC",
+          "GLYCINE",
+          "VALINE",
+          "AP"
+        ],
+        "default": null,
+        "dest": "mols",
+        "nargs": "+",
+        "option_strings": [
+          "--mols"
+        ],
+        "required": false,
+        "type": "str"
+      },
+      {
+        "choices": null,
+        "default": false,
+        "dest": "list",
+        "nargs": 0,
+        "option_strings": [
+          "--list"
+        ],
+        "required": false,
+        "type": "str"
+      },
+      {
+        "choices": [
+          "auto",
+          "born",
+          "direct"
+        ],
+        "default": "auto",
+        "dest": "method",
+        "nargs": null,
+        "option_strings": [
+          "--method"
+        ],
+        "required": false,
+        "type": "str"
+      },
+      {
+        "choices": [
+          250.0,
+          274.15,
+          298.15,
+          310.0
+        ],
+        "default": 298.15,
+        "dest": "temp",
+        "nargs": null,
+        "option_strings": [
+          "--temp"
+        ],
+        "required": false,
+        "type": "float"
+      },
+      {
+        "choices": [
+          "harmonic",
+          "goodvibes",
+          "both"
+        ],
+        "default": "goodvibes",
+        "dest": "gcorr",
+        "nargs": null,
+        "option_strings": [
+          "--gcorr"
+        ],
+        "required": false,
+        "type": "str"
+      },
+      {
+        "choices": null,
+        "default": true,
+        "dest": "spsmd",
+        "nargs": 0,
+        "option_strings": [
+          "--spsmd",
+          "--no-spsmd"
+        ],
+        "required": false,
+        "type": "str"
+      },
+      {
+        "choices": null,
+        "default": [],
+        "dest": "override",
+        "nargs": "*",
+        "option_strings": [
+          "--override"
+        ],
+        "required": false,
+        "type": "str"
+      },
+      {
+        "choices": [
+          "auto",
+          "linear",
+          "offset",
+          "aicc"
+        ],
+        "default": "aicc",
+        "dest": "fit_mode",
+        "nargs": null,
+        "option_strings": [
+          "--fit-mode"
+        ],
+        "required": false,
+        "type": "str"
+      },
+      {
+        "choices": null,
+        "default": "calibration.json",
+        "dest": "out",
+        "nargs": null,
+        "option_strings": [
+          "--out"
+        ],
+        "required": false,
+        "type": "str"
+      },
+      {
+        "choices": null,
+        "default": null,
+        "dest": "csv",
+        "nargs": null,
+        "option_strings": [
+          "--csv"
+        ],
+        "required": false,
+        "type": "str"
+      }
+    ]
+  },
+  "collect": {
+    "actions": [
+      {
+        "choices": null,
+        "default": null,
+        "dest": "mol",
+        "nargs": null,
+        "option_strings": [
+          "--mol"
+        ],
+        "required": true,
+        "type": "str"
+      },
+      {
+        "choices": null,
+        "default": null,
+        "dest": "project_root",
+        "nargs": null,
+        "option_strings": [
+          "--project-root"
+        ],
+        "required": false,
+        "type": "str"
+      },
+      {
+        "choices": null,
+        "default": null,
+        "dest": "state",
+        "nargs": null,
+        "option_strings": [
+          "--state"
+        ],
+        "required": false,
+        "type": "str"
+      },
+      {
+        "choices": null,
+        "default": false,
+        "dest": "compare_states",
+        "nargs": 0,
+        "option_strings": [
+          "--compare-states"
+        ],
+        "required": false,
+        "type": "str"
+      },
+      {
+        "choices": null,
+        "default": null,
+        "dest": "ref",
+        "nargs": null,
+        "option_strings": [
+          "--ref"
+        ],
+        "required": false,
+        "type": "str"
+      },
+      {
+        "choices": [
+          "csv",
+          "xlsx",
+          "both"
+        ],
+        "default": null,
+        "dest": "export",
+        "nargs": null,
+        "option_strings": [
+          "--export"
+        ],
+        "required": false,
+        "type": "str"
+      },
+      {
+        "choices": null,
+        "default": false,
+        "dest": "plot",
+        "nargs": 0,
+        "option_strings": [
+          "--plot"
+        ],
+        "required": false,
+        "type": "str"
+      },
+      {
+        "choices": null,
+        "default": false,
+        "dest": "goodvibes",
+        "nargs": 0,
+        "option_strings": [
+          "--goodvibes"
+        ],
+        "required": false,
+        "type": "str"
+      },
+      {
+        "choices": null,
+        "default": false,
+        "dest": "adc2",
+        "nargs": 0,
+        "option_strings": [
+          "--adc2"
+        ],
+        "required": false,
+        "type": "str"
+      },
+      {
+        "choices": null,
+        "default": false,
+        "dest": "esp",
+        "nargs": 0,
+        "option_strings": [
+          "--esp"
+        ],
+        "required": false,
+        "type": "str"
+      },
+      {
+        "choices": null,
+        "default": 20.0,
+        "dest": "sigma",
+        "nargs": null,
+        "option_strings": [
+          "--sigma"
+        ],
+        "required": false,
+        "type": "float"
+      },
+      {
+        "choices": null,
+        "default": 200.0,
+        "dest": "xmin",
+        "nargs": null,
+        "option_strings": [
+          "--xmin"
+        ],
+        "required": false,
+        "type": "float"
+      },
+      {
+        "choices": null,
+        "default": 500.0,
+        "dest": "xmax",
+        "nargs": null,
+        "option_strings": [
+          "--xmax"
+        ],
+        "required": false,
+        "type": "float"
+      }
+    ]
+  },
+  "cubes": {
+    "actions": [
+      {
+        "choices": null,
+        "default": "PAPER1",
+        "dest": "root",
+        "nargs": null,
+        "option_strings": [
+          "--root"
+        ],
+        "required": false,
+        "type": "Path"
+      },
+      {
+        "choices": null,
+        "default": 80,
+        "dest": "grid",
+        "nargs": null,
+        "option_strings": [
+          "--grid"
+        ],
+        "required": false,
+        "type": "int"
+      },
+      {
+        "choices": null,
+        "default": "<RESOLVED_ORCA_PLOT>",
+        "dest": "orca_plot",
+        "nargs": null,
+        "option_strings": [
+          "--orca-plot"
+        ],
+        "required": false,
+        "type": "str"
+      },
+      {
+        "choices": null,
+        "default": 0.15,
+        "dest": "nto_threshold",
+        "nargs": null,
+        "option_strings": [
+          "--nto-threshold"
+        ],
+        "required": false,
+        "type": "float"
+      },
+      {
+        "choices": null,
+        "default": 0.05,
+        "dest": "nto_min_coef",
+        "nargs": null,
+        "option_strings": [
+          "--nto-min-coef"
+        ],
+        "required": false,
+        "type": "float"
+      },
+      {
+        "choices": null,
+        "default": 2,
+        "dest": "nto_max_pairs",
+        "nargs": null,
+        "option_strings": [
+          "--nto-max-pairs"
+        ],
+        "required": false,
+        "type": "int"
+      },
+      {
+        "choices": null,
+        "default": 0.1,
+        "dest": "fosc_min",
+        "nargs": null,
+        "option_strings": [
+          "--fosc-min"
+        ],
+        "required": false,
+        "type": "float"
+      },
+      {
+        "choices": null,
+        "default": false,
+        "dest": "force",
+        "nargs": 0,
+        "option_strings": [
+          "--force"
+        ],
+        "required": false,
+        "type": "str"
+      },
+      {
+        "choices": null,
+        "default": false,
+        "dest": "dry_run",
+        "nargs": 0,
+        "option_strings": [
+          "--dry-run"
+        ],
+        "required": false,
+        "type": "str"
+      },
+      {
+        "choices": null,
+        "default": 600,
+        "dest": "timeout",
+        "nargs": null,
+        "option_strings": [
+          "--timeout"
+        ],
+        "required": false,
+        "type": "int"
+      },
+      {
+        "choices": null,
+        "default": null,
+        "dest": "report",
+        "nargs": null,
+        "option_strings": [
+          "--report"
+        ],
+        "required": false,
+        "type": "Path"
+      },
+      {
+        "choices": null,
+        "default": false,
+        "dest": "verbose",
+        "nargs": 0,
+        "option_strings": [
+          "-v",
+          "--verbose"
+        ],
+        "required": false,
+        "type": "str"
+      }
+    ]
+  },
+  "pka": {
+    "actions": [
+      {
+        "choices": null,
+        "default": null,
+        "dest": "neutral",
+        "nargs": null,
+        "option_strings": [
+          "--neutral"
+        ],
+        "required": false,
+        "type": "str"
+      },
+      {
+        "choices": null,
+        "default": null,
+        "dest": "anion",
+        "nargs": null,
+        "option_strings": [
+          "--anion"
+        ],
+        "required": false,
+        "type": "str"
+      },
+      {
+        "choices": null,
+        "default": null,
+        "dest": "dianion",
+        "nargs": null,
+        "option_strings": [
+          "--dianion"
+        ],
+        "required": false,
+        "type": "str"
+      },
+      {
+        "choices": null,
+        "default": null,
+        "dest": "protonated",
+        "nargs": null,
+        "option_strings": [
+          "--protonated"
+        ],
+        "required": false,
+        "type": "str"
+      },
+      {
+        "choices": null,
+        "default": null,
+        "dest": "zwitterion",
+        "nargs": null,
+        "option_strings": [
+          "--zwitterion"
+        ],
+        "required": false,
+        "type": "str"
+      },
+      {
+        "choices": null,
+        "default": null,
+        "dest": "mol",
+        "nargs": null,
+        "option_strings": [
+          "--mol"
+        ],
+        "required": false,
+        "type": "str"
+      },
+      {
+        "choices": null,
+        "default": null,
+        "dest": "work_root",
+        "nargs": null,
+        "option_strings": [
+          "--work-root"
+        ],
+        "required": false,
+        "type": "str"
+      },
+      {
+        "choices": null,
+        "default": 8.1,
+        "dest": "ph",
+        "nargs": null,
+        "option_strings": [
+          "--ph"
+        ],
+        "required": false,
+        "type": "float"
+      },
+      {
+        "choices": null,
+        "default": [
+          0.0,
+          14.0
+        ],
+        "dest": "ph_range",
+        "nargs": 2,
+        "option_strings": [
+          "--ph-range"
+        ],
+        "required": false,
+        "type": "float"
+      },
+      {
+        "choices": null,
+        "default": 0.1,
+        "dest": "ph_step",
+        "nargs": null,
+        "option_strings": [
+          "--ph-step"
+        ],
+        "required": false,
+        "type": "float"
+      },
+      {
+        "choices": [
+          "auto",
+          "born",
+          "direct"
+        ],
+        "default": "auto",
+        "dest": "method",
+        "nargs": null,
+        "option_strings": [
+          "--method"
+        ],
+        "required": false,
+        "type": "str"
+      },
+      {
+        "choices": null,
+        "default": true,
+        "dest": "spsmd",
+        "nargs": 0,
+        "option_strings": [
+          "--spsmd",
+          "--no-spsmd"
+        ],
+        "required": false,
+        "type": "str"
+      },
+      {
+        "choices": [
+          250.0,
+          274.15,
+          298.15,
+          310.0
+        ],
+        "default": 298.15,
+        "dest": "temp",
+        "nargs": null,
+        "option_strings": [
+          "--temp"
+        ],
+        "required": false,
+        "type": "float"
+      },
+      {
+        "choices": [
+          "csv",
+          "xlsx",
+          "both"
+        ],
+        "default": null,
+        "dest": "export",
+        "nargs": null,
+        "option_strings": [
+          "--export"
+        ],
+        "required": false,
+        "type": "str"
+      },
+      {
+        "choices": null,
+        "default": false,
+        "dest": "plot",
+        "nargs": 0,
+        "option_strings": [
+          "--plot"
+        ],
+        "required": false,
+        "type": "str"
+      },
+      {
+        "choices": null,
+        "default": true,
+        "dest": "verbose",
+        "nargs": 0,
+        "option_strings": [
+          "--verbose",
+          "--no-verbose"
+        ],
+        "required": false,
+        "type": "str"
+      },
+      {
+        "choices": null,
+        "default": true,
+        "dest": "goodvibes",
+        "nargs": 0,
+        "option_strings": [
+          "--goodvibes",
+          "--no-goodvibes"
+        ],
+        "required": false,
+        "type": "str"
+      },
+      {
+        "choices": null,
+        "default": 100.0,
+        "dest": "gv_cutoff",
+        "nargs": null,
+        "option_strings": [
+          "--gv-cutoff"
+        ],
+        "required": false,
+        "type": "float"
+      },
+      {
+        "choices": [
+          "grimme",
+          "truhlar"
+        ],
+        "default": "grimme",
+        "dest": "gv_qs",
+        "nargs": null,
+        "option_strings": [
+          "--gv-qs"
+        ],
+        "required": false,
+        "type": "str"
+      },
+      {
+        "choices": null,
+        "default": false,
+        "dest": "gv_qh",
+        "nargs": 0,
+        "option_strings": [
+          "--gv-qh"
+        ],
+        "required": false,
+        "type": "str"
+      },
+      {
+        "choices": null,
+        "default": false,
+        "dest": "montecarlo",
+        "nargs": 0,
+        "option_strings": [
+          "--montecarlo"
+        ],
+        "required": false,
+        "type": "str"
+      },
+      {
+        "choices": null,
+        "default": 10000,
+        "dest": "mc_samples",
+        "nargs": null,
+        "option_strings": [
+          "--mc-samples"
+        ],
+        "required": false,
+        "type": "int"
+      },
+      {
+        "choices": null,
+        "default": 0.5,
+        "dest": "mc_sigma_elec",
+        "nargs": null,
+        "option_strings": [
+          "--mc-sigma-elec"
+        ],
+        "required": false,
+        "type": "float"
+      },
+      {
+        "choices": null,
+        "default": 0.4,
+        "dest": "mc_sigma_gcorr",
+        "nargs": null,
+        "option_strings": [
+          "--mc-sigma-gcorr"
+        ],
+        "required": false,
+        "type": "float"
+      },
+      {
+        "choices": null,
+        "default": 2.5,
+        "dest": "mc_sigma_hplus",
+        "nargs": null,
+        "option_strings": [
+          "--mc-sigma-hplus"
+        ],
+        "required": false,
+        "type": "float"
+      },
+      {
+        "choices": null,
+        "default": null,
+        "dest": "mc_seed",
+        "nargs": null,
+        "option_strings": [
+          "--mc-seed"
+        ],
+        "required": false,
+        "type": "int"
+      },
+      {
+        "choices": null,
+        "default": false,
+        "dest": "mc_calibrated",
+        "nargs": 0,
+        "option_strings": [
+          "--mc-calibrated"
+        ],
+        "required": false,
+        "type": "str"
+      },
+      {
+        "choices": null,
+        "default": [],
+        "dest": "extra_micro",
+        "nargs": null,
+        "option_strings": [
+          "--extra-micro"
+        ],
+        "required": false,
+        "type": "str"
+      },
+      {
+        "choices": null,
+        "default": [],
+        "dest": "degeneracy",
+        "nargs": null,
+        "option_strings": [
+          "--degeneracy"
+        ],
+        "required": false,
+        "type": "str"
+      },
+      {
+        "choices": null,
+        "default": null,
+        "dest": "pair",
+        "nargs": 2,
+        "option_strings": [
+          "--pair"
+        ],
+        "required": false,
+        "type": "str"
+      },
+      {
+        "choices": null,
+        "default": null,
+        "dest": "calibration_file",
+        "nargs": null,
+        "option_strings": [
+          "--calibration-file"
+        ],
+        "required": false,
+        "type": "str"
+      },
+      {
+        "choices": null,
+        "default": null,
+        "dest": "empirical_correction",
+        "nargs": null,
+        "option_strings": [
+          "--empirical-correction"
+        ],
+        "required": false,
+        "type": "str"
+      },
+      {
+        "choices": [
+          "auto",
+          "linear",
+          "offset",
+          "aicc"
+        ],
+        "default": "aicc",
+        "dest": "empirical_correction_mode",
+        "nargs": null,
+        "option_strings": [
+          "--empirical-correction-mode"
+        ],
+        "required": false,
+        "type": "str"
+      },
+      {
+        "choices": null,
+        "default": false,
+        "dest": "allow_n1",
+        "nargs": 0,
+        "option_strings": [
+          "--allow-n1"
+        ],
+        "required": false,
+        "type": "str"
+      },
+      {
+        "choices": null,
+        "default": false,
+        "dest": "allow_below_min",
+        "nargs": 0,
+        "option_strings": [
+          "--allow-below-min"
+        ],
+        "required": false,
+        "type": "str"
+      },
+      {
+        "choices": null,
+        "default": false,
+        "dest": "allow_builtin_calibration",
+        "nargs": 0,
+        "option_strings": [
+          "--allow-builtin-calibration"
+        ],
+        "required": false,
+        "type": "str"
+      },
+      {
+        "choices": null,
+        "default": false,
+        "dest": "force_charge_class",
+        "nargs": 0,
+        "option_strings": [
+          "--force-charge-class"
+        ],
+        "required": false,
+        "type": "str"
+      }
+    ]
+  },
+  "run": {
+    "actions": [
+      {
+        "choices": null,
+        "default": null,
+        "dest": "mol",
+        "nargs": null,
+        "option_strings": [
+          "--mol"
+        ],
+        "required": false,
+        "type": "Path"
+      },
+      {
+        "choices": null,
+        "default": null,
+        "dest": "charge",
+        "nargs": null,
+        "option_strings": [
+          "--charge"
+        ],
+        "required": false,
+        "type": "int"
+      },
+      {
+        "choices": null,
+        "default": false,
+        "dest": "autoprotonate",
+        "nargs": 0,
+        "option_strings": [
+          "--autoprotonate"
+        ],
+        "required": false,
+        "type": "str"
+      },
+      {
+        "choices": null,
+        "default": false,
+        "dest": "autodeprotonate",
+        "nargs": 0,
+        "option_strings": [
+          "--autodeprotonate"
+        ],
+        "required": false,
+        "type": "str"
+      },
+      {
+        "choices": [
+          "crest",
+          "opt",
+          "numfreq",
+          "sp",
+          "tddft",
+          "adc2",
+          "freq"
+        ],
+        "default": "crest",
+        "dest": "start",
+        "nargs": null,
+        "option_strings": [
+          "--start"
+        ],
+        "required": false,
+        "type": "str"
+      },
+      {
+        "choices": null,
+        "default": false,
+        "dest": "status",
+        "nargs": 0,
+        "option_strings": [
+          "--status"
+        ],
+        "required": false,
+        "type": "str"
+      },
+      {
+        "choices": null,
+        "default": false,
+        "dest": "rerun_stale",
+        "nargs": 0,
+        "option_strings": [
+          "--rerun-stale"
+        ],
+        "required": false,
+        "type": "str"
+      },
+      {
+        "choices": null,
+        "default": null,
+        "dest": "censo_standalone",
+        "nargs": null,
+        "option_strings": [
+          "--censo-standalone"
+        ],
+        "required": false,
+        "type": "Path"
+      },
+      {
+        "choices": null,
+        "default": null,
+        "dest": "out",
+        "nargs": null,
+        "option_strings": [
+          "--out"
+        ],
+        "required": false,
+        "type": "Path"
+      },
+      {
+        "choices": null,
+        "default": false,
+        "dest": "censo_refine",
+        "nargs": 0,
+        "option_strings": [
+          "--censo-refine"
+        ],
+        "required": false,
+        "type": "str"
+      },
+      {
+        "choices": null,
+        "default": null,
+        "dest": "censo_rc",
+        "nargs": null,
+        "option_strings": [
+          "--censo-rc"
+        ],
+        "required": false,
+        "type": "Path"
+      },
+      {
+        "choices": null,
+        "default": 4,
+        "dest": "omp_min",
+        "nargs": null,
+        "option_strings": [
+          "--omp-min"
+        ],
+        "required": false,
+        "type": "int"
+      },
+      {
+        "choices": null,
+        "default": false,
+        "dest": "skipnumfreq",
+        "nargs": 0,
+        "option_strings": [
+          "--skipnumfreq"
+        ],
+        "required": false,
+        "type": "str"
+      },
+      {
+        "choices": null,
+        "default": false,
+        "dest": "adc2",
+        "nargs": 0,
+        "option_strings": [
+          "--adc2"
+        ],
+        "required": false,
+        "type": "str"
+      },
+      {
+        "choices": null,
+        "default": false,
+        "dest": "spgas",
+        "nargs": 0,
+        "option_strings": [
+          "--spgas"
+        ],
+        "required": false,
+        "type": "str"
+      },
+      {
+        "choices": null,
+        "default": false,
+        "dest": "spsmd",
+        "nargs": 0,
+        "option_strings": [
+          "--spsmd"
+        ],
+        "required": false,
+        "type": "str"
+      },
+      {
+        "choices": null,
+        "default": null,
+        "dest": "cores",
+        "nargs": null,
+        "option_strings": [
+          "--cores"
+        ],
+        "required": false,
+        "type": "int"
+      },
+      {
+        "choices": null,
+        "default": null,
+        "dest": "nprocs",
+        "nargs": null,
+        "option_strings": [
+          "--nprocs"
+        ],
+        "required": false,
+        "type": "int"
+      },
+      {
+        "choices": null,
+        "default": null,
+        "dest": "maxcore",
+        "nargs": null,
+        "option_strings": [
+          "--maxcore"
+        ],
+        "required": false,
+        "type": "int"
+      },
+      {
+        "choices": null,
+        "default": null,
+        "dest": "nprocs_numfreq",
+        "nargs": null,
+        "option_strings": [
+          "--nprocs-numfreq"
+        ],
+        "required": false,
+        "type": "int"
+      },
+      {
+        "choices": null,
+        "default": null,
+        "dest": "maxcore_numfreq",
+        "nargs": null,
+        "option_strings": [
+          "--maxcore-numfreq"
+        ],
+        "required": false,
+        "type": "int"
+      },
+      {
+        "choices": null,
+        "default": false,
+        "dest": "allow_no_censo",
+        "nargs": 0,
+        "option_strings": [
+          "--allow-no-censo"
+        ],
+        "required": false,
+        "type": "str"
+      },
+      {
+        "choices": null,
+        "default": false,
+        "dest": "allow_crest_best",
+        "nargs": 0,
+        "option_strings": [
+          "--allow-crest-best"
+        ],
+        "required": false,
+        "type": "str"
+      },
+      {
+        "choices": null,
+        "default": false,
+        "dest": "allow_nconf_fallback",
+        "nargs": 0,
+        "option_strings": [
+          "--allow-nconf-fallback"
+        ],
+        "required": false,
+        "type": "str"
+      },
+      {
+        "choices": null,
+        "default": false,
+        "dest": "nroot",
+        "nargs": 0,
+        "option_strings": [
+          "--nroot"
+        ],
+        "required": false,
+        "type": "str"
+      },
+      {
+        "choices": null,
+        "default": 5,
+        "dest": "nroot_top",
+        "nargs": null,
+        "option_strings": [
+          "--nroot-top"
+        ],
+        "required": false,
+        "type": "int"
+      },
+      {
+        "choices": null,
+        "default": false,
+        "dest": "multitemp",
+        "nargs": 0,
+        "option_strings": [
+          "--multitemp"
+        ],
+        "required": false,
+        "type": "str"
+      },
+      {
+        "choices": null,
+        "default": null,
+        "dest": "trange",
+        "nargs": 3,
+        "option_strings": [
+          "--trange"
+        ],
+        "required": false,
+        "type": "float"
+      },
+      {
+        "choices": null,
+        "default": 298.15,
+        "dest": "temperature",
+        "nargs": null,
+        "option_strings": [
+          "--temperature"
+        ],
+        "required": false,
+        "type": "float"
+      },
+      {
+        "choices": null,
+        "default": 5.0,
+        "dest": "boltzmann_threshold",
+        "nargs": null,
+        "option_strings": [
+          "--boltzmann-threshold"
+        ],
+        "required": false,
+        "type": "float"
+      },
+      {
+        "choices": null,
+        "default": 5.0,
+        "dest": "spsmd_boltzmann_threshold",
+        "nargs": null,
+        "option_strings": [
+          "--spsmd-boltzmann-threshold"
+        ],
+        "required": false,
+        "type": "float"
+      },
+      {
+        "choices": null,
+        "default": 95.0,
+        "dest": "spsmd_cumulative_pct",
+        "nargs": null,
+        "option_strings": [
+          "--spsmd-cumulative-pct"
+        ],
+        "required": false,
+        "type": "float"
+      }
+    ]
+  },
+  "status": {
+    "actions": [
+      {
+        "choices": null,
+        "default": null,
+        "dest": "mol",
+        "nargs": null,
+        "option_strings": [
+          "--mol"
+        ],
+        "required": false,
+        "type": "Path"
+      },
+      {
+        "choices": null,
+        "default": null,
+        "dest": "charge",
+        "nargs": null,
+        "option_strings": [
+          "--charge"
+        ],
+        "required": false,
+        "type": "int"
+      },
+      {
+        "choices": null,
+        "default": false,
+        "dest": "autoprotonate",
+        "nargs": 0,
+        "option_strings": [
+          "--autoprotonate"
+        ],
+        "required": false,
+        "type": "str"
+      },
+      {
+        "choices": null,
+        "default": false,
+        "dest": "autodeprotonate",
+        "nargs": 0,
+        "option_strings": [
+          "--autodeprotonate"
+        ],
+        "required": false,
+        "type": "str"
+      },
+      {
+        "choices": [
+          "crest",
+          "opt",
+          "numfreq",
+          "sp",
+          "tddft",
+          "adc2",
+          "freq"
+        ],
+        "default": "crest",
+        "dest": "start",
+        "nargs": null,
+        "option_strings": [
+          "--start"
+        ],
+        "required": false,
+        "type": "str"
+      },
+      {
+        "choices": null,
+        "default": false,
+        "dest": "status",
+        "nargs": 0,
+        "option_strings": [
+          "--status"
+        ],
+        "required": false,
+        "type": "str"
+      },
+      {
+        "choices": null,
+        "default": false,
+        "dest": "rerun_stale",
+        "nargs": 0,
+        "option_strings": [
+          "--rerun-stale"
+        ],
+        "required": false,
+        "type": "str"
+      },
+      {
+        "choices": null,
+        "default": null,
+        "dest": "censo_standalone",
+        "nargs": null,
+        "option_strings": [
+          "--censo-standalone"
+        ],
+        "required": false,
+        "type": "Path"
+      },
+      {
+        "choices": null,
+        "default": null,
+        "dest": "out",
+        "nargs": null,
+        "option_strings": [
+          "--out"
+        ],
+        "required": false,
+        "type": "Path"
+      },
+      {
+        "choices": null,
+        "default": false,
+        "dest": "censo_refine",
+        "nargs": 0,
+        "option_strings": [
+          "--censo-refine"
+        ],
+        "required": false,
+        "type": "str"
+      },
+      {
+        "choices": null,
+        "default": null,
+        "dest": "censo_rc",
+        "nargs": null,
+        "option_strings": [
+          "--censo-rc"
+        ],
+        "required": false,
+        "type": "Path"
+      },
+      {
+        "choices": null,
+        "default": 4,
+        "dest": "omp_min",
+        "nargs": null,
+        "option_strings": [
+          "--omp-min"
+        ],
+        "required": false,
+        "type": "int"
+      },
+      {
+        "choices": null,
+        "default": false,
+        "dest": "skipnumfreq",
+        "nargs": 0,
+        "option_strings": [
+          "--skipnumfreq"
+        ],
+        "required": false,
+        "type": "str"
+      },
+      {
+        "choices": null,
+        "default": false,
+        "dest": "adc2",
+        "nargs": 0,
+        "option_strings": [
+          "--adc2"
+        ],
+        "required": false,
+        "type": "str"
+      },
+      {
+        "choices": null,
+        "default": false,
+        "dest": "spgas",
+        "nargs": 0,
+        "option_strings": [
+          "--spgas"
+        ],
+        "required": false,
+        "type": "str"
+      },
+      {
+        "choices": null,
+        "default": false,
+        "dest": "spsmd",
+        "nargs": 0,
+        "option_strings": [
+          "--spsmd"
+        ],
+        "required": false,
+        "type": "str"
+      },
+      {
+        "choices": null,
+        "default": null,
+        "dest": "cores",
+        "nargs": null,
+        "option_strings": [
+          "--cores"
+        ],
+        "required": false,
+        "type": "int"
+      },
+      {
+        "choices": null,
+        "default": null,
+        "dest": "nprocs",
+        "nargs": null,
+        "option_strings": [
+          "--nprocs"
+        ],
+        "required": false,
+        "type": "int"
+      },
+      {
+        "choices": null,
+        "default": null,
+        "dest": "maxcore",
+        "nargs": null,
+        "option_strings": [
+          "--maxcore"
+        ],
+        "required": false,
+        "type": "int"
+      },
+      {
+        "choices": null,
+        "default": null,
+        "dest": "nprocs_numfreq",
+        "nargs": null,
+        "option_strings": [
+          "--nprocs-numfreq"
+        ],
+        "required": false,
+        "type": "int"
+      },
+      {
+        "choices": null,
+        "default": null,
+        "dest": "maxcore_numfreq",
+        "nargs": null,
+        "option_strings": [
+          "--maxcore-numfreq"
+        ],
+        "required": false,
+        "type": "int"
+      },
+      {
+        "choices": null,
+        "default": false,
+        "dest": "allow_no_censo",
+        "nargs": 0,
+        "option_strings": [
+          "--allow-no-censo"
+        ],
+        "required": false,
+        "type": "str"
+      },
+      {
+        "choices": null,
+        "default": false,
+        "dest": "allow_crest_best",
+        "nargs": 0,
+        "option_strings": [
+          "--allow-crest-best"
+        ],
+        "required": false,
+        "type": "str"
+      },
+      {
+        "choices": null,
+        "default": false,
+        "dest": "allow_nconf_fallback",
+        "nargs": 0,
+        "option_strings": [
+          "--allow-nconf-fallback"
+        ],
+        "required": false,
+        "type": "str"
+      },
+      {
+        "choices": null,
+        "default": false,
+        "dest": "nroot",
+        "nargs": 0,
+        "option_strings": [
+          "--nroot"
+        ],
+        "required": false,
+        "type": "str"
+      },
+      {
+        "choices": null,
+        "default": 5,
+        "dest": "nroot_top",
+        "nargs": null,
+        "option_strings": [
+          "--nroot-top"
+        ],
+        "required": false,
+        "type": "int"
+      },
+      {
+        "choices": null,
+        "default": false,
+        "dest": "multitemp",
+        "nargs": 0,
+        "option_strings": [
+          "--multitemp"
+        ],
+        "required": false,
+        "type": "str"
+      },
+      {
+        "choices": null,
+        "default": null,
+        "dest": "trange",
+        "nargs": 3,
+        "option_strings": [
+          "--trange"
+        ],
+        "required": false,
+        "type": "float"
+      },
+      {
+        "choices": null,
+        "default": 298.15,
+        "dest": "temperature",
+        "nargs": null,
+        "option_strings": [
+          "--temperature"
+        ],
+        "required": false,
+        "type": "float"
+      },
+      {
+        "choices": null,
+        "default": 5.0,
+        "dest": "boltzmann_threshold",
+        "nargs": null,
+        "option_strings": [
+          "--boltzmann-threshold"
+        ],
+        "required": false,
+        "type": "float"
+      },
+      {
+        "choices": null,
+        "default": 5.0,
+        "dest": "spsmd_boltzmann_threshold",
+        "nargs": null,
+        "option_strings": [
+          "--spsmd-boltzmann-threshold"
+        ],
+        "required": false,
+        "type": "float"
+      },
+      {
+        "choices": null,
+        "default": 95.0,
+        "dest": "spsmd_cumulative_pct",
+        "nargs": null,
+        "option_strings": [
+          "--spsmd-cumulative-pct"
+        ],
+        "required": false,
+        "type": "float"
+      }
+    ]
+  }
+}

@@ -4,6 +4,7 @@ title: "MAA-quantum-chemical-protocol: a calibrated quantum-chemical protocol fo
 authors:
   - family-names: "Zúñiga Jara"
     given-names: "Camilo"
+version: 0.9.0
 license: MIT
 repository-code: "https://github.com/kmilozeta27/MAA-quantum-chemical-protocol"
 keywords:

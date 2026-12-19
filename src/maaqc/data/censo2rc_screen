@@ -1,0 +1,31 @@
+# CENSO 3.0.9 configuration for maaqc.py screening (default CENSO run, without --censo-refine).
+# Prescreening: B97-D3/def2-SV(P) + ALPB(water) · Screening: r2SCAN-3c/def2-mTZVPP + CPCM(water).
+# Same settings as the ~/.censo2rc used for the first ensembles of the project.
+# Sections not listed here take CENSO's defaults, exactly as they did with ~/.censo2rc.
+# [paths] is left empty on purpose: CENSO fills empty entries with `which orca` / `which xtb`.
+
+[paths]
+orca =
+xtb =
+tm =
+cosmorssetup =
+cosmotherm =
+crest =
+anmr =
+escf =
+
+[prescreening]
+prog = orca
+func = b97-d3
+basis = def2-SV(P)
+sm = alpb
+solvent = water
+threshold = 4.0
+
+[screening]
+prog = orca
+func = r2scan-3c
+basis = def2-mTZVPP
+sm = cpcm
+solvent = water
+threshold = 3.5

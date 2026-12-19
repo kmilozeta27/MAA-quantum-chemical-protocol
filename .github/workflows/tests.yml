@@ -3,14 +3,45 @@ name: tests
 on:
   push:
   pull_request:
+  # macOS runs only when started by hand.
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   pytest:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ${{ github.event_name == 'workflow_dispatch' && fromJSON('["ubuntu-latest", "macos-latest", "windows-latest"]') || fromJSON('["ubuntu-latest", "windows-latest"]') }}
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install -e ".[dev]"
+      # pymsym (a goodvibes 4.3.0 dependency) does not build on Windows;
+      # see the note in pyproject.toml.
+      - if: runner.os == 'Windows'
+        run: pip install --no-deps goodvibes==4.3.0
+      - run: pytest -q
+
+  # The editable install above reads package data straight from src/, so it
+  # can't catch a wheel that ships without it: build one and run it clean.
+  wheel:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
         with:
-          python-version: "3.12"
-      - run: pip install numpy pandas ase pytest
-      - run: pytest -q test_maaqc.py
+          python-version: "3.13"
+      - run: pip install ruff==0.15.20 && ruff check --select F821 src   # undefined names
+      - run: pip wheel . --no-deps -w dist
+      - run: python -m venv /tmp/wv && /tmp/wv/bin/pip install dist/*.whl
+      - working-directory: /tmp
+        run: |
+          /tmp/wv/bin/maaqc --help > /dev/null
+          /tmp/wv/bin/python -c "from maaqc import config as m; assert m.CENSO_SCREEN_RC.is_file() and m.CENSO_REFINE_RC.is_file() and (m._PACKAGE_DATA_DIR / 'calibration_v4.json').is_file()"

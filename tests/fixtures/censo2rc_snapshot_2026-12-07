@@ -1,0 +1,25 @@
+[paths]
+orca =
+xtb =
+tm =
+cosmorssetup =
+cosmotherm =
+crest =
+anmr =
+escf =
+
+[prescreening]
+prog = orca
+func = b97-d3
+basis = def2-SV(P)
+sm = alpb
+solvent = water
+threshold = 4.0
+
+[screening]
+prog = orca
+func = r2scan-3c
+basis = def2-mTZVPP
+sm = cpcm
+solvent = water
+threshold = 3.5

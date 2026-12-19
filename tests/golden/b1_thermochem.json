@@ -1,0 +1,101 @@
+{
+  "APA": {
+    "03_freq_anal": {
+      "goodvibes": {
+        "G_corr": 0.09230000000002292,
+        "G_total_freq": -303.734471,
+        "H_corr": 0.127379000000019,
+        "S_total": 0.00011765554251215831,
+        "ZPE": 0.120762,
+        "n_imag": 0,
+        "ok": true,
+        "warning": null
+      },
+      "harmonic": {
+        "G_corr": 0.0923050000000103,
+        "G_total_freq": -303.734466,
+        "H_corr": 0.127379000000019,
+        "S_total": 0.00011763877242998492,
+        "ZPE": 0.120762,
+        "n_imag": 0,
+        "ok": true,
+        "warning": null
+      }
+    },
+    "03_numfreq": {
+      "goodvibes": {
+        "G_corr": 0.09229199999998627,
+        "G_total_freq": -303.733133,
+        "H_corr": 0.12734599999998863,
+        "S_total": 0.0001175716921012913,
+        "ZPE": 0.120743,
+        "n_imag": 0,
+        "ok": true,
+        "warning": null
+      },
+      "harmonic": {
+        "G_corr": 0.09229699999997365,
+        "G_total_freq": -303.733128,
+        "H_corr": 0.12734599999998863,
+        "S_total": 0.0001175549220191179,
+        "ZPE": 0.120743,
+        "n_imag": 0,
+        "ok": true,
+        "warning": null
+      }
+    }
+  },
+  "APR": {
+    "03_freq_anal": {
+      "goodvibes": {
+        "G_corr": 0.07721199999997452,
+        "G_total_freq": -303.277466,
+        "H_corr": 0.1130139999999642,
+        "S_total": 0.00012008049639443234,
+        "ZPE": 0.106361,
+        "n_imag": 0,
+        "ok": true,
+        "warning": null
+      },
+      "harmonic": {
+        "G_corr": 0.07721999999995433,
+        "G_total_freq": -303.277458,
+        "H_corr": 0.1130139999999642,
+        "S_total": 0.0001200536642629549,
+        "ZPE": 0.106361,
+        "n_imag": 0,
+        "ok": true,
+        "warning": null
+      }
+    },
+    "03_numfreq": {
+      "goodvibes": {
+        "G_corr": 0.07703099999997676,
+        "G_total_freq": -303.276288,
+        "H_corr": 0.1128800000000183,
+        "S_total": 0.00012023813516686232,
+        "ZPE": 0.106201,
+        "n_imag": 0,
+        "ok": true,
+        "warning": null
+      },
+      "harmonic": {
+        "G_corr": 0.0770390000000134,
+        "G_total_freq": -303.27628,
+        "H_corr": 0.1128800000000183,
+        "S_total": 0.00012021130303538488,
+        "ZPE": 0.106201,
+        "n_imag": 0,
+        "ok": true,
+        "warning": null
+      }
+    }
+  },
+  "_env": {
+    "goodvibes": "4.3.0",
+    "goodvibes_resolved": "4.3.0",
+    "numpy": "2.4.6",
+    "pandas": "3.0.3",
+    "python": "3.12.13"
+  }
+}

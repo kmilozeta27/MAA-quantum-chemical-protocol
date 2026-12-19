@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "maaqc"
+dynamic = ["version"]
+description = "Quantum-chemical pipeline for mycosporine-like amino acids (CREST/CENSO/ORCA orchestration, pKa cycle)"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.25",
+    "pandas>=2.0",
+    "ase>=3.23",
+    "psutil>=5.9",
+    "matplotlib>=3.7",
+    "openpyxl>=3.1",
+    # goodvibes 4.3.0 requires pymsym, which has no Windows wheel and does not
+    # build with MSVC; maaqc never uses it (only GoodVibes --symm imports it).
+    # On Windows: pip install --no-deps goodvibes==4.3.0 (rich is its only
+    # other requirement maaqc does not already pull in).
+    "goodvibes==4.3.0; platform_system != 'Windows'",
+    "rich>=13.0; platform_system == 'Windows'",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+maaqc = "maaqc.cli:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "maaqc.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+maaqc = ["data/*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

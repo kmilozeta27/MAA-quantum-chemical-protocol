@@ -1,0 +1,12 @@
+# conda env create -f environment.yml
+# ORCA 6.1.1 and Multiwfn are installed by hand (licence); CENSO: see README.
+name: maaqc
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - xtb=6.7.1
+  - crest=3.0.2
+  - pip
+  - pip:
+      - -r requirements-lock.txt

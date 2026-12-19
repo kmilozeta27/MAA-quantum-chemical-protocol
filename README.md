@@ -6,7 +6,7 @@ the natural UV filters of marine algae, and prepares them as docking-ready refer
 structures.
 
 ![tests](https://github.com/kmilozeta27/MAA-quantum-chemical-protocol/actions/workflows/tests.yml/badge.svg)
-![python](https://img.shields.io/badge/python-3.11%2B-blue)
+![python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![license](https://img.shields.io/badge/license-MIT-green)
 ![status](https://img.shields.io/badge/manuscript-in%20preparation-orange)
 
@@ -138,15 +138,16 @@ as independent validation.
 
 ## Implementation
 
-`maaqc.py` is a single Python program (about 16,400 lines) with six subcommands:
+`maaqc` is a Python package (`src/maaqc/`) with one command and six subcommands. `maaqc.py` at the
+root of the repository runs the same program without installing it.
 
 ```text
-maaqc.py run        computation stages (CREST → CENSO → OPT → FREQ → SP → TDDFT)
-maaqc.py status     state of every run in the project
-maaqc.py collect    results analysis, Boltzmann averaging, spectra, Excel export
-maaqc.py pka        protonation cycle, speciation curves, Monte Carlo uncertainty
-maaqc.py calibrate  class-resolved calibration against reference compounds
-maaqc.py cubes      HOMO/LUMO and natural-transition-orbital cube extraction
+maaqc run        computation stages (CREST → CENSO → OPT → FREQ → SP → TDDFT)
+maaqc status     state of every run in the project
+maaqc collect    results analysis, Boltzmann averaging, spectra, Excel export
+maaqc pka        protonation cycle, speciation curves, Monte Carlo uncertainty
+maaqc calibrate  class-resolved calibration against reference compounds
+maaqc cubes      HOMO/LUMO and natural-transition-orbital cube extraction
 ```
 
 `pka` and `calibrate` implement the exploratory, class-resolved pKa cycle described above.
@@ -159,7 +160,7 @@ The following design decisions allow a multi-week computational campaign to run 
 - *Crash recovery.* Interrupted geometry optimisations restart from the last geometry and
   wavefunction. Interrupted CENSO pre-screening is archived and repeated. Numerical frequency
   jobs resume from finished displacements.
-- *Hardware-aware scheduling.* The pipeline reads the CPU topology of the hybrid
+- *Hardware-aware scheduling.* On Linux, the pipeline reads the CPU topology of the hybrid
   performance/efficiency-core processor from `/sys`, pins each job to physically independent
   cores and derives cores, memory and concurrency per stage. A `flock`-protected lock file
   coordinates CPU reservations between pipeline instances running at the same time.
@@ -167,10 +168,10 @@ The following design decisions allow a multi-week computational campaign to run 
   are not left orphaned. Long jobs are detached and keep running if the terminal closes.
 - *Physics checks in code.* Before any calculation, the pipeline checks that the charge
   and atom count of each pair of protonation states match the transition being modelled.
-- *Tests.* [`test_maaqc.py`](test_maaqc.py) covers the parts where a silent bug costs hours of
+- *Tests.* The suite in [`tests/`](tests/) covers the parts where a silent bug costs hours of
   computing time or produces a wrong pKa: ORCA convergence detection, job manifests and
-  resumption, CPU reservation, proton constants and caches. It runs against real ORCA outputs
-  from this repository.
+  resumption, CPU reservation, proton constants and caches. Reference values (`tests/golden/`)
+  fix the thermochemistry, pKa and collection results computed from real ORCA outputs.
 
 Hardware used for every calculation: a single laptop with 32 GB RAM.
 
@@ -201,13 +202,14 @@ predominant species can differ from the one at pH 7.
 
 ```text
 .
-├── maaqc.py              # the pipeline: run · status · collect · pka · calibrate · cubes
-├── test_maaqc.py         # pytest suite
-├── censo2rc_refine      # CENSO four-stage settings (set the ORCA/xTB paths)
-├── requirements.txt      # Python dependencies
-├── docs/METHODS.md       # full computational methods
-├── calibration/          # pKa calibration fit (calibration_v4.json)
-└── AP/runs/APR/          # 4-aminopyridine ORCA outputs (optimisation, frequencies) used by the tests
+├── maaqc.py              # runs the program without installing it
+├── src/maaqc/            # the package, with its CENSO settings and calibration (data/)
+├── tests/                # pytest suite, with 4-aminopyridine ORCA outputs (fixtures/AP)
+├── environment.yml       # conda environment: Python 3.12, xTB, CREST, pinned Python packages
+├── requirements.txt      # Python dependencies (minimum versions)
+├── requirements-lock.txt # exact tested versions
+├── CHANGELOG.md
+└── docs/METHODS.md       # full computational methods
 ```
 
 Every molecule folder follows the same layout:
@@ -232,34 +234,106 @@ The last letter of each file name tells the pipeline the formal charge: `A` cati
 Any other ending is not guessed: without `--charge` the run stops with an error asking for it.
 
 Representative output files:
-[an optimisation](AP/runs/APR/02_opt/conf_1/opt.out) and
-[a frequency output from the earlier numerical Hessian](AP/runs/APR/03_numfreq/conf_1/freq.out).
+[an optimisation](tests/fixtures/AP/runs/APR/02_opt/conf_1/opt.out) and
+[a frequency output](tests/fixtures/AP/runs/APR/03_freq_anal/conf_1/freq.out).
 
 ### Data policy
 
-This repository contains the code, the methods, the calibration and the two ORCA outputs used
-by the tests. The data of each molecule are kept in private storage. The complete set of
-optimised geometries and outputs will be released as a versioned dataset with the manuscript.
+This repository contains the code, the methods, the calibration and the ORCA outputs of
+4-aminopyridine used by the tests. The complete set of
+optimised geometries and outputs of the MAAs will be released as a versioned dataset with the manuscript.
+
+## Installation
+
+| System | `collect`, `pka`, `calibrate`, `cubes` | `run`, `status` |
+|---|---|---|
+| Linux | Yes, tested | Yes, tested; all calculations were done here |
+| Windows | Yes, tested | No: CREST has no native Windows build. Use WSL2 and follow the Linux steps (not tested) |
+| macOS | Expected to work, not tested | Not tested; jobs are not pinned to cores |
+
+"Tested" means that the test suite runs on that system in continuous integration, with Python
+3.10 to 3.13.
+
+**Linux, WSL2 and macOS.** The conda environment has the tested versions of Python, xTB, CREST and
+the Python packages. `mamba` works too.
+
+```bash
+conda env create -f environment.yml
+conda activate maaqc
+pip install --no-deps .
+```
+
+**Windows**, or any system where only the analysis is needed:
+
+```bash
+pip install .
+pip install --no-deps goodvibes==4.3.0    # Windows only: one of its dependencies does not build there
+```
+
+These programs are installed by hand. `maaqc` looks for each one in its environment variable and
+then in `PATH`.
+
+| Program | Tested version | Needed for | Variable |
+|---|---|---|---|
+| [ORCA](https://orcaforum.kofo.mpg.de) | 6.1.1 | `run`, `cubes` | `MAAQC_ORCA` (full path), `MAAQC_ORCA_PLOT`, `MAAQC_ORCA_2MKL` |
+| [CENSO](https://github.com/grimme-lab/CENSO) | 3.0.9 | `run` | `MAAQC_CENSO` |
+| CREST, xTB | 3.0.2, 6.7.1 | `run` | `MAAQC_CREST`, `MAAQC_XTB_BIN` |
+| [Multiwfn](http://sobereva.com/multiwfn) | 2026.6.2 | `collect --esp` | `MAAQC_MULTIWFN` |
+| GoodVibes | 4.3.0 | `collect`, `pka`, `calibrate` | `MAAQC_GV_PYTHON` (its Python; default: the one running `maaqc`) |
+
+CENSO needs Python 3.12 or later and may live in its own environment. The results were computed
+with a [CENSO fork](https://github.com/kmilozeta27/CENSO/tree/feat/cosmors-bug) at commit
+`2f31d98` (3.0.9.dev1), plus a local patch that adds a watchdog for hung ORCA jobs.
 
 ## Usage
 
-External programs (not pip-installable): ORCA 6.1.1, CREST 3.0.2, xTB 6.7.1, CENSO 3.0.9 and
-Multiwfn (for ESP analysis).
+### Example without ORCA
+
+The test data include the finished ORCA outputs of 4-aminopyridine (`APR`) and its conjugate acid
+(`APA`), so the analysis can be tried in a few seconds. From the root of the repository:
 
 ```bash
-pip install -r requirements.txt
-python maaqc.py --help
-python maaqc.py run --mol MGLYVAL/molecules/B.xyz --charge -1 --cores 8
-python maaqc.py status
-python maaqc.py collect --mol MGLYVAL --state B --export xlsx --plot
-python maaqc.py pka --mol MGLYVAL --protonated A --neutral R --zwitterion D \
-                    --anion B --dianion C --montecarlo --plot
-# pka and calibrate default to the primary protocol (SMD, qh-GoodVibes); pka: --no-spsmd / --no-goodvibes, calibrate: --no-spsmd / --gcorr harmonic for sensitivity runs
-pytest test_maaqc.py
+cp -r tests/fixtures/AP AP_example
+maaqc collect --mol AP_example --state APR --project-root . --export csv
+maaqc pka --work-root AP_example/runs --pair APA APR --method direct
 ```
 
-Code comments and log messages are in Spanish. This README and the documentation are in
-English.
+The first command prints the energies, the thermal corrections and the excited states, and writes
+CSV files to `AP_example/runs/APR/`. The second one computes the raw, uncalibrated pKa twice: with
+harmonic corrections (10.83) and with the primary quasi-harmonic ones:
+
+```text
+  ━━►  pKa (APA→APR)  =  10.82  (T = 298.15 K)
+```
+
+The experimental value is 9.11. The raw cycle overestimates it, which is why the pipeline has
+a calibration step ([docs/METHODS.md](docs/METHODS.md), §6).
+
+### A full calculation
+
+```bash
+maaqc run --mol MGLYVAL/molecules/B.xyz --charge -1 --cores 8
+maaqc status
+maaqc collect --mol MGLYVAL --state B --export xlsx --plot
+maaqc pka --mol MGLYVAL --protonated A --neutral R --zwitterion D \
+          --anion B --dianion C --montecarlo --plot
+```
+
+`pka` and `calibrate` use the primary protocol by default (SMD, quasi-harmonic GoodVibes). For
+sensitivity runs, `pka` has `--no-spsmd` and `--no-goodvibes`, and `calibrate` has `--no-spsmd` and
+`--gcorr harmonic`. The exit code is 1 if any requested result could not be computed.
+
+`pka`, `collect` (with `--export` or `--plot`) and `calibrate` write a `*meta.json` file next to
+their outputs. It records the code version, the package and ORCA versions, all options (including
+the Monte Carlo seed) and the calibration file used. The home directory is written as `~`, and the
+host name is left out unless `MAAQC_RECORD_HOST=1`.
+
+### Tests
+
+```bash
+pip install -e ".[dev]"
+pytest
+```
 
 ## Limitations
 
@@ -271,10 +345,9 @@ English.
   into heat.
 - *Partial benchmarking of the functional error.* The protonated MAA chromophore is
   cyanine-like, and TD-DFT is known to overestimate excitation energies systematically for
-  such systems. For mycosporine-glycine:valine (monoanion), ωB97X-D3 gives 4.20 eV for S1,
-  against 3.41–3.62 eV from STEOM-DLPNO-CCSD with double-zeta basis sets and 3.70 eV
-  (335 nm) from experiment. The triple-zeta reference calculations failed on the laptop and
-  remain the main resource bottleneck (see [docs/METHODS.md](docs/METHODS.md), §9).
+  such systems. The comparison with wave-function reference calculations is limited to
+  double-zeta basis sets so far (see [docs/METHODS.md](docs/METHODS.md), §9); its results will
+  be reported in the manuscript.
 - *Protonation state is assigned, not calculated.* The predominant species follows from the
   chemistry of the ionizable groups and from published evidence, checked against same-charge
   tautomers, rather than from a calibrated free-energy cycle. The tautomer check removes the
@@ -282,7 +355,7 @@ English.
   tautomer and a zwitterion, which is not quantified here.
 - *Not yet run.* A direct comparison against structures rebuilt exactly as the published
   docking studies built them. This comparison would provide a quantitative test of the
-  central argument of the paper.
+  central argument of this project.
 
 ## Status
 
@@ -302,15 +375,15 @@ English.
 ## Authorship
 
 Camilo Zúñiga Jara designed the protocol, wrote the pipeline, ran all calculations and is
-writing the manuscript. Co-authors are not yet defined.
+writing the manuscript.
 
 Acknowledgements. Dr. Ricardo Veloso (Universidad de La Frontera) and Dr. Desmond Macleod
 (Universidad Autónoma, Santiago) provided guidance and support as advising professors; they
 are not co-authors of this work.
 
-Use of AI tools. Parts of `maaqc.py` were written with the help of Claude Code (Anthropic).
-All scientific choices, calculations and outputs were designed, reviewed and verified by the
-author, who takes full responsibility for them. This follows the MDPI policy on generative AI.
+Use of AI tools. Parts of the code were written with the help of a generative AI coding
+assistant. All scientific choices, calculations and outputs were designed, reviewed and verified
+by the author, who takes full responsibility for them.
 
 ## References
 

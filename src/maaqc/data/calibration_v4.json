@@ -11,7 +11,7 @@
     "base": "calib",
     "script": "maaqc.py calibrate",
     "solvent_model": "SMD",
-    "note": "pKa exp. a 25 °C; ver exp_ref por punto; v4 (2026-11-22): pKa exp. de PKA_EXP (IUPAC Digitized pKa Dataset v2.4 Reliable, si no Williams/Evans); umbral de modos imaginarios 20 cm-1"
+    "note": "Experimental pKa at 25 °C; see exp_ref of each point. v4 (2026-11-22): values from PKA_EXP (IUPAC Digitized pKa Dataset v2.4, Reliable entries; otherwise Williams/Evans); imaginary-mode threshold 20 cm-1"
   },
   "points": [
     {
@@ -289,7 +289,7 @@
       "slot": "pair",
       "type": "pyridinium",
       "step": "APA→APR",
-      "group": "N–H⁺ (4-aminopiridinio)",
+      "group": "N–H⁺ (4-aminopyridinium)",
       "acid_files": "APA",
       "base_files": "APR",
       "gcorr_source": "harmonic",
@@ -304,7 +304,7 @@
       "slot": "pair",
       "type": "pyridinium",
       "step": "APA→APR",
-      "group": "N–H⁺ (4-aminopiridinio)",
+      "group": "N–H⁺ (4-aminopyridinium)",
       "acid_files": "APA",
       "base_files": "APR",
       "gcorr_source": "goodvibes",
@@ -384,7 +384,7 @@
         "calc_harmonic": 15.64,
         "calc_goodvibes": 15.679,
         "exp": 9.67,
-        "exp_ref": "IUPAC Digitized pKa Dataset v2.4 (Reliable, 25 °C); Glu: Williams/Evans pKa compilation (ACS Org. Div., 4/2022) (α-NH₃⁺ de Glu)"
+        "exp_ref": "IUPAC Digitized pKa Dataset v2.4 (Reliable, 25 °C); Glu: Williams/Evans pKa compilation (ACS Org. Div., 4/2022) (α-NH₃⁺ of Glu)"
       }
     ],
     "pyridinium": [
@@ -393,7 +393,7 @@
         "calc_harmonic": 10.747,
         "calc_goodvibes": 10.745,
         "exp": 9.11,
-        "exp_ref": "4-aminopiridina, 9.11 a 25 °C (IUPAC Digitized pKa Dataset v2.4, B29 Reliable)"
+        "exp_ref": "4-aminopyridine, 9.11 at 25 °C (IUPAC Digitized pKa Dataset v2.4, B29 Reliable)"
       }
     ],
     "ammonium_dianion": [
