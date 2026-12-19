@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
-title: "MAA-quantum-chemical-protocol: a calibrated quantum-chemical protocol for mycosporine-like amino acids"
+title: "MAA-quantum-chemical-protocol: an automated quantum-chemical protocol for mycosporine-like amino acids"
 authors:
   - family-names: "Zúñiga Jara"
     given-names: "Camilo"
