@@ -2,7 +2,7 @@
 
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
-## [0.9.0] - not released yet
+## [0.9.0] - 2026-12-20
 
 First version as an installable package. The calculations are the same: input templates and job
 fingerprints (`spec_sha1`) did not change, so finished jobs are reused.
