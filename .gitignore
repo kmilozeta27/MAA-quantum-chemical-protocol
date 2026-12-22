@@ -9,7 +9,6 @@
 !/environment.yml
 !/maaqc.py
 !/pyproject.toml
-!/requirements.txt
 !/requirements-lock.txt
 !/docs
 /docs/*
